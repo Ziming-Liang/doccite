@@ -19,3 +19,23 @@
 - **Human and AI contributions:** Codex performed the environment checks and selected the reproducibility path.
 - **What remains uncertain:** Course repository access and a container execution receipt still need confirmation.
 - **Evidence:** Frictional revision `ad1df6f110f1aa4a0853dd769cd9fefd281c1be4`, and the DocCite baseline commit `d28c06e`.
+
+## 2026-12-19 — Trace a valid citation to the wrong method
+
+- **Date:** 2026-12-19.
+- **What I tried and expected:** Preserve the claim about token counting and replace its citation with a verbatim excerpt about message creation. Check whether both audit checks distinguish the two methods.
+- **What happened:** The substring and exact-range checks passed for `B01`. The support check rejected the claim-passage pair. A new paraphrase in `B03` reached review, and changing a source excerpt caused the honesty gate to withhold every finding.
+- **What I did next:** Compare the two rules over the same labeled invalid answers. Compare every snapshot excerpt and its digest with the pinned upstream lines. Add the raw terminal run and the independent source-check recipe to the handoff.
+- **Human and AI contributions:** The build agent authored the fixture and implemented the audit. Codex ran the independent source comparison and deliberate snapshot corruption. Semantic labels remain Codex-authored pending human review.
+- **What remains uncertain:** The two gates can constrain the known decision path. The run leaves coverage of new claims and live model behavior unmeasured.
+- **Evidence:** [Honest run and deliberate breaks](reports/honest-run.md), [source provenance](data/README.md), and implementation commits `8b44e6a` and `d7d24f3`.
+
+## 2026-12-19 — Respond to the first Frictional audit
+
+- **Date:** 2026-12-19.
+- **What I tried and expected:** Audit a clean clone of `947017b` with the instructor's CLI and follow its fix list.
+- **What happened:** Frictional reported two P2 next steps: add a root license notice and give the README an explicit Install section. It identified a separate container phase that had not been requested.
+- **What I did next:** Add the root rights and attribution notice. Document dependency checks and the temporary Git index required when Frictional copies a tree without its history. Add a `frictional-run.json` with network disabled during project execution.
+- **Human and AI contributions:** Codex read the tool's report and made the licensing and execution documentation decisions. The build agent updated the README.
+- **What remains uncertain:** The static tool inventories evidence. Grade and release decisions remain with the human reviewer. Container execution needs Docker or Podman.
+- **Evidence:** [Install](README.md#install), [license notice](LICENSE), and [run specification](frictional-run.json).
