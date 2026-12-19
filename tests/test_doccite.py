@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
@@ -76,6 +79,26 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(report["honesty_gate"], "FAIL")
         self.assertEqual(report["rows"], [])
         self.assertIsNone(report["metrics"])
+
+    @patch.object(doccite, "write_run")
+    @patch.object(doccite, "privacy_gate")
+    def test_candidate_review_has_no_benchmark_metrics_or_input_path(self, _privacy, write_run):
+        rows = {row["id"]: row for row in doccite.grade_suite("break", self.records)}
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "candidate.json"
+            path.write_text(json.dumps(rows["B03"]["candidate"]), encoding="utf-8")
+            self.assertEqual(doccite.run_audit("honest", path), 0)
+            report = write_run.call_args.args[0]
+            self.assertNotIn(str(path), json.dumps(report))
+        self.assertEqual(report["rows"][0]["decision"], "review")
+        self.assertIsNone(report["metrics"])
+
+    def test_candidate_privacy_scan_tests_decoded_text(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "candidate.json"
+            path.write_text(r'{"claim":"blocked\u0040example.invalid"}', encoding="utf-8")
+            with self.assertRaisesRegex(doccite.GateError, "email address"):
+                doccite.read_candidate(path)
 
 
 if __name__ == "__main__":

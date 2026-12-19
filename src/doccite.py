@@ -23,6 +23,8 @@ SECRET = re.compile(
     rb"github_pat_[A-Za-z0-9_]{20,}|AKIA[A-Z0-9]{16}|"
     rb"-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----"
 )
+EMAIL = re.compile(rb"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+MAX_CANDIDATE_BYTES = 65_536
 
 
 class GateError(Exception):
@@ -75,6 +77,27 @@ def read_json(path):
         return json.loads(public_bytes(path.read_bytes()), object_pairs_hook=unique_object)
     except (OSError, ValueError):
         raise GateError("A required JSON file is unreadable or malformed.") from None
+
+
+def read_candidate(path):
+    try:
+        require(path.is_file(), "Candidate input must be a regular file.")
+        with path.open("rb") as stream:
+            raw = stream.read(MAX_CANDIDATE_BYTES + 1)
+    except OSError:
+        raise GateError("Candidate file is unreadable.") from None
+    require(len(raw) <= MAX_CANDIDATE_BYTES, "Candidate file exceeds the size limit.")
+    public_bytes(raw)
+    require(not EMAIL.search(raw), "Candidate privacy scan flagged an email address.")
+    try:
+        candidate = json.loads(raw, object_pairs_hook=unique_object)
+        # Scan decoded strings as well, so escaped characters cannot evade a pattern check.
+        decoded = json.dumps(candidate, ensure_ascii=False).encode("utf-8")
+    except (ValueError, RecursionError):
+        raise GateError("Candidate JSON is malformed or is not valid UTF-8.") from None
+    public_bytes(decoded)
+    require(not EMAIL.search(decoded), "Candidate privacy scan flagged an email address.")
+    return candidate
 
 
 def unique_object(pairs):
@@ -290,22 +313,26 @@ def write_run(report):
         json.dump(report, stream, indent=2, ensure_ascii=False)
         stream.write("\n")
     display_path = path.relative_to(ROOT).as_posix()
+    command = (
+        "audit --candidate <public.json>"
+        if report["suite"] == "candidate" else f"audit --suite {report['suite']}"
+    )
     with (ROOT / "RUN_LOG.md").open("a", encoding="utf-8") as stream:
         fcntl.flock(stream.fileno(), fcntl.LOCK_EX)
         stream.write(
-            f"\n- {report['time_utc']} `audit --suite {report['suite']}` "
+            f"\n- {report['time_utc']} `{command}` "
             f"{report['status']} · `{display_path}`\n"
         )
         stream.flush()
     print(f"Audit report {display_path}")
 
 
-def run_audit(suite):
+def run_audit(suite, candidate_path=None):
     now = datetime.now(timezone.utc)
     report = {
         "run_id": f"{now:%Y%m%dT%H%M%SZ}-{uuid4().hex}",
         "time_utc": now.isoformat(),
-        "suite": suite,
+        "suite": "candidate" if candidate_path is not None else suite,
         "status": "ERROR",
         "privacy_gate": "NOT_RUN",
         "honesty_gate": "NOT_RUN",
@@ -317,15 +344,22 @@ def run_audit(suite):
     try:
         report["privacy_gate"] = "FAIL"
         privacy_gate()
+        candidate = read_candidate(candidate_path) if candidate_path is not None else None
         report["privacy_gate"] = "PASS"
         print("Privacy gate PASS (Git index and credential patterns)")
         report["honesty_gate"] = "FAIL"
         records = load_records()
-        results = grade_suite(suite, records)
-        require(all(row["matches_expected"] for row in results), "Known-answer regression. Findings withheld.")
+        if candidate_path is None:
+            results = grade_suite(suite, records)
+            require(all(row["matches_expected"] for row in results), "Known-answer regression. Findings withheld.")
+            measured = metrics(results)
+        else:
+            candidate_shape(candidate)
+            results = [adjudicate(candidate, records)]
+            measured = None
         report.update(
             honesty_gate="PASS", status="PASS", snapshot_commit=records[0]["commit"],
-            rows=results, metrics=metrics(results),
+            rows=results, metrics=measured,
         )
     except (GateError, OSError) as error:
         report["error"] = str(error) if isinstance(error, GateError) else "A required local operation failed."
@@ -338,13 +372,18 @@ def run_audit(suite):
     if report["status"] == "ERROR":
         return 2
 
-    print("Honesty gate PASS (snapshot integrity, schema, known answers)")
+    checks = "snapshot integrity and candidate schema" if candidate_path else "snapshot integrity, schema, known answers"
+    print(f"Honesty gate PASS ({checks})")
     for row in report["rows"]:
+        row_name = f"{row['id']} {row['question_id']}" if candidate_path is None else "Candidate"
         print(
-            f"{row['id']} {row['question_id']} | substring {row['baseline']} | "
+            f"{row_name} | substring {row['baseline']} | "
             f"range {row['mechanical']} | support {row['support']} | decision {row['decision']}"
         )
     measured = report["metrics"]
+    if measured is None:
+        print("Benchmark metrics unavailable for this candidate.")
+        return 0
     denominator = measured["known_invalid_answer_rows"]
     print(f"Known-answer agreement {measured['expected_matches']}/{measured['fixture_rows']}")
     print(
@@ -359,11 +398,13 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("verify", help="Run privacy and fixture checks without producing an audit.")
-    audit = commands.add_parser("audit", help="Score fixtures and write a report and run-log entry.")
-    audit.add_argument("--suite", choices=SUITES, default="honest")
+    audit = commands.add_parser("audit", help="Audit a fixture suite or a public candidate.")
+    source = audit.add_mutually_exclusive_group()
+    source.add_argument("--suite", choices=SUITES, default="honest")
+    source.add_argument("--candidate", type=Path, help="JSON file containing one public or synthetic candidate.")
     args = parser.parse_args(argv)
     if args.command == "audit":
-        return run_audit(args.suite)
+        return run_audit(args.suite, args.candidate)
     try:
         privacy_gate()
         print("Privacy gate PASS (Git index and credential patterns)")

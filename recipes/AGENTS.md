@@ -37,6 +37,8 @@ python3 -m src.doccite audit --suite break
 
 Read both generated JSON reports from the terminal paths. Inspect the evidence for H08 and B01. Verify that an authentic quote can still fail to support its associated claim. Verify that B02 fails binding despite a quote that appears in the excerpt. Send B03 for human review.
 
+To audit one external response, confirm the content is public or synthetic and save a single object matching the fixture's `candidate` field. Run `python3 -m src.doccite audit --candidate /path/to/public.json`. Preserve review status when the support ledger has no exact match. Keep benchmark metrics null for this mode.
+
 ## 6. Output contract
 
 Preserve the candidate's question identifier, response kind, claim, citation keys, and quote. Report the baseline, exact-range status, authored support label or review status, and decision separately. Use `accept`, `reject`, or `review` for the decision. Record the pinned source URL and excerpt digest when the named source exists. Report counts with their exact denominators. Leave metrics null and rows empty when a required gate fails.

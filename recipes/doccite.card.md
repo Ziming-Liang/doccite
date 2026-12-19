@@ -14,6 +14,7 @@ Run from a writable Git checkout on Linux or macOS with Python 3.10+.
 | `python3 -m src.doccite verify` | Checks staged files, snapshot integrity, reference records, and both fixture suites. |
 | `python3 -m src.doccite audit --suite honest` | Runs the baseline and two-gate decision rules over the labeled reference fixture. |
 | `python3 -m src.doccite audit --suite break` | Tries known wrong citations, an unknown paraphrase, and an unwarranted refusal. |
+| `python3 -m src.doccite audit --candidate /path/to/public.json` | Audits one public or synthetic object using the fixture candidate schema and leaves benchmark metrics blank. |
 
 A successful audit produces per-row decisions, source anchors, label rationales, and metric counts in a uniquely named JSON report under `output/`. `RUN_LOG.md` gains an entry pointing to the report. A failed gate produces a status report and exit code 2.
 
