@@ -1,0 +1,136 @@
+[
+  {
+    "id": "Q01",
+    "prompt": "How do I install the Anthropic Python package?",
+    "reference_answer": "Install it with pip install anthropic.",
+    "reference_citation": {
+      "passage_id": "sdk-install",
+      "start": 6,
+      "end": 27,
+      "quote": "pip install anthropic"
+    },
+    "rationale": "The Installation shell block gives the exact package command."
+  },
+  {
+    "id": "Q02",
+    "prompt": "What minimum Python version does the SDK README specify?",
+    "reference_answer": "It requires Python 3.10 or newer.",
+    "reference_citation": {
+      "passage_id": "sdk-requirements",
+      "start": 17,
+      "end": 29,
+      "quote": "Python 3.10+"
+    },
+    "rationale": "The plus sign denotes 3.10 or later."
+  },
+  {
+    "id": "Q03",
+    "prompt": "What API does the Python SDK expose?",
+    "reference_answer": "The SDK exposes the Claude API to Python applications.",
+    "reference_citation": {
+      "passage_id": "sdk-intro",
+      "start": 0,
+      "end": 126,
+      "quote": "The Anthropic SDK for Python provides access to the [Claude API](https://docs.anthropic.com/en/api/) from Python applications."
+    },
+    "rationale": "The SDK introduction states this purpose."
+  },
+  {
+    "id": "Q04",
+    "prompt": "Which client method counts tokens for a Messages request?",
+    "reference_answer": "Use client.messages.count_tokens.",
+    "reference_citation": {
+      "passage_id": "messages-methods",
+      "start": 430,
+      "end": 732,
+      "quote": "- <code title=\"post /v1/messages/count_tokens\">client.messages.<a href=\"./src/anthropic/resources/messages/messages.py\">count_tokens</a>(\\*\\*<a href=\"src/anthropic/types/message_count_tokens_params.py\">params</a>) -> <a href=\"./src/anthropic/types/message_tokens_count.py\">MessageTokensCount</a></code>"
+    },
+    "rationale": "The methods table associates count_tokens with the count_tokens endpoint."
+  },
+  {
+    "id": "Q05",
+    "prompt": "What HTTP method and route cancel a message batch?",
+    "reference_answer": "Use POST /v1/messages/batches/{message_batch_id}/cancel.",
+    "reference_citation": {
+      "passage_id": "batch-methods",
+      "start": 1125,
+      "end": 1386,
+      "quote": "- <code title=\"post /v1/messages/batches/{message_batch_id}/cancel\">client.messages.batches.<a href=\"./src/anthropic/resources/messages/batches.py\">cancel</a>(message_batch_id) -> <a href=\"./src/anthropic/types/messages/message_batch.py\">MessageBatch</a></code>"
+    },
+    "rationale": "The cancel method's title shows the verb and complete path."
+  },
+  {
+    "id": "Q06",
+    "prompt": "Which method lists available models?",
+    "reference_answer": "Use client.models.list.",
+    "reference_citation": {
+      "passage_id": "model-methods",
+      "start": 195,
+      "end": 441,
+      "quote": "- <code title=\"get /v1/models\">client.models.<a href=\"./src/anthropic/resources/models.py\">list</a>(\\*\\*<a href=\"src/anthropic/types/model_list_params.py\">params</a>) -> <a href=\"./src/anthropic/types/model_info.py\">SyncPage[ModelInfo]</a></code>"
+    },
+    "rationale": "The SDK method named list maps to GET /v1/models."
+  },
+  {
+    "id": "Q07",
+    "prompt": "Which method downloads file bytes?",
+    "reference_answer": "Use client.files.download.",
+    "reference_citation": {
+      "passage_id": "file-methods",
+      "start": 450,
+      "end": 605,
+      "quote": "- <code title=\"get /v1/files/{file_id}/content\">client.files.<a href=\"./src/anthropic/resources/files.py\">download</a>(file_id) -> BinaryAPIResponse</code>"
+    },
+    "rationale": "The method for the file content endpoint returns a binary API response."
+  },
+  {
+    "id": "Q08",
+    "prompt": "What does client.messages.create return in the method reference?",
+    "reference_answer": "It returns a Message.",
+    "reference_citation": {
+      "passage_id": "messages-methods",
+      "start": 0,
+      "end": 253,
+      "quote": "- <code title=\"post /v1/messages\">client.messages.<a href=\"./src/anthropic/resources/messages/messages.py\">create</a>(\\*\\*<a href=\"src/anthropic/types/message_create_params.py\">params</a>) -> <a href=\"./src/anthropic/types/message.py\">Message</a></code>"
+    },
+    "rationale": "The create method's return annotation is Message."
+  },
+  {
+    "id": "Q09",
+    "prompt": "Is the migration guide linked for existing 0.x users?",
+    "reference_answer": "Yes. The README links a v1 migration guide for upgrades from 0.x.",
+    "reference_citation": {
+      "passage_id": "sdk-migration",
+      "start": 0,
+      "end": 75,
+      "quote": "Upgrading from a `0.x` release? See the [v1 migration guide](MIGRATION.md)."
+    },
+    "rationale": "The upgrade note names the existing series and links the guide."
+  },
+  {
+    "id": "Q10",
+    "prompt": "Which method retrieves one model by ID?",
+    "reference_answer": "Use client.models.retrieve.",
+    "reference_citation": {
+      "passage_id": "model-methods",
+      "start": 0,
+      "end": 194,
+      "quote": "- <code title=\"get /v1/models/{model_id}\">client.models.<a href=\"./src/anthropic/resources/models.py\">retrieve</a>(model_id) -> <a href=\"./src/anthropic/types/model_info.py\">ModelInfo</a></code>"
+    },
+    "rationale": "The retrieve method requires model_id and uses the model-specific path."
+  },
+  {
+    "id": "Q11",
+    "prompt": "Does the snapshot guarantee a 90-day file retention period?",
+    "reference_answer": null,
+    "reference_citation": null,
+    "rationale": "The file method table documents routes and return types only. The selected excerpts give no retention window."
+  },
+  {
+    "id": "Q12",
+    "prompt": "Does the snapshot state an exact monthly uptime percentage?",
+    "reference_answer": null,
+    "reference_citation": null,
+    "rationale": "None of the selected SDK installation, method, and migration snippets specifies an uptime commitment."
+  }
+]
