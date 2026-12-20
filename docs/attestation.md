@@ -1,6 +1,6 @@
-# Verified-data attestation · awaiting human signature
+# Verified-data attestation
 
-The automated verification receipt is in the [honest-run report](../reports/honest-run.md). The human signer should inspect the committed tree, review the source and support judgments, and confirm the scope before signing. This page records an unsigned state until that review is complete.
+The automated verification receipt is in the [honest-run report](../reports/honest-run.md). The human signer should inspect the committed tree, review the source and support judgments, and confirm the scope before signing. The signed review appears below.
 
 ## Output boundary
 
@@ -27,8 +27,8 @@ The honesty gate checks fixture schema, excerpt digests and agreement with decla
 
 ## Human review
 
-Status: unsigned.
+Status: signed.
 
-- Reviewer and date: pending.
-- Reviewed commit: pending.
-- Attestation to complete after review: I inspected the reviewed commit and its evidence. The reported results describe the stated fixtures, and I approved the privacy and evidence boundaries for submission.
+- Reviewer and date: Ziming Liang, 2026-12-20.
+- Reviewed commit: `54b39cb648bd504d9e14800ccf8ff042b9d05da4`
+- Attestation: I inspected the reviewed commit and its evidence. The reported results describe the stated fixtures, and I approved the privacy and evidence boundaries for submission.
