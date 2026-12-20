@@ -1,6 +1,6 @@
 # DocCite development log
 
-I led DocCite from my October pitch into the final project and delegated implementation and verification tasks to an AI agent. The log records the question I brought to the project, what I commissioned, the results of that work, and the review I still need to complete. [Contribution record](CONTRIBUTIONS.md)
+I led DocCite from my October pitch into the final project and delegated implementation and verification tasks to an AI agent. The log records the question I brought to the project, what I commissioned, the results of that work, and my review and signature of the evidence. [Contribution record](CONTRIBUTIONS.md)
 
 ## 2026-12-19 — Resolve the pitch's runtime dependency
 
@@ -28,7 +28,7 @@ I led DocCite from my October pitch into the final project and delegated impleme
 - **What was tried and expected:** My pitch asked whether a real citation actually supports the answer. The agent tested that question by keeping a claim about token counting and replacing its citation with a verbatim excerpt about message creation.
 - **What happened:** The substring and exact-range checks passed for `B01`. The support check rejected the claim-passage pair. A new paraphrase in `B03` reached review, and changing a source excerpt caused the honesty gate to withhold every finding.
 - **What the agent did next:** The agent compared the two rules over the same labeled invalid answers and checked every excerpt and digest against the pinned upstream lines. It added the terminal transcript and source-check instructions to the handoff.
-- **Human and AI contributions:** The distinction between a genuine quote and a supporting quote came from my pitch. The agents turned it into benchmark cases, implemented the checks, compared sources, and deliberately corrupted a snapshot to test the failure path. My review of the support labels is pending.
+- **Human and AI contributions:** The distinction between a genuine quote and a supporting quote came from my pitch. The agents turned it into benchmark cases, implemented the checks, compared sources, and deliberately corrupted a snapshot to test the failure path. I reviewed the support labels on 2026-12-20; see the last entry.
 - **What remains uncertain:** The two gates can constrain the known decision path. The run leaves coverage of new claims and live model behavior unmeasured.
 - **Evidence:** [Honest run and deliberate breaks](reports/honest-run.md), [source provenance](data/README.md), and implementation commits `8b44e6a` and `d7d24f3`.
 
@@ -41,3 +41,13 @@ I led DocCite from my October pitch into the final project and delegated impleme
 - **Human and AI contributions:** The agents interpreted the audit and revised the license notice, README, and run specification.
 - **What remains uncertain:** The static tool inventories evidence. Grade and release decisions remain with the human reviewer. Container execution needs Docker or Podman.
 - **Evidence:** [Install](README.md#install), [license notice](LICENSE), and [run specification](frictional-run.json).
+
+## 2026-12-20 — Review the support labels and sign the attestation
+
+- **Date:** 2026-12-20.
+- **What I tried and expected:** Before signing, I checked the 14 judgments in `data/support.json` and compared B01 with the pinned upstream `api.md`, lines 568 and 570.
+- **What happened:** Line 568 names `client.messages.create`, so B01's exact quote does not support the token-counting claim. Line 570, which H04 cites, does. I kept all 14 labels unchanged.
+- **What I did next:** I signed the attestation for commit `54b39cb`.
+- **Human and AI contributions:** The labels were drafted by the AI agent. The review and the signature are mine.
+- **What remains uncertain:** One reviewer checked the labels, so agreement between reviewers is still unmeasured, and new paraphrases still need a human judgment.
+- **Evidence:** [Signed attestation](docs/attestation.md), [support ledger](data/support.json), commit `c14e28d`.

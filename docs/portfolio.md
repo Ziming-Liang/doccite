@@ -76,7 +76,7 @@ I also corrupted one excerpt in a disposable clone, changing "Python" to "Rust" 
 | --- | --- |
 | Excerpt text, line range, upstream revision | **Verified.** Each excerpt was compared with the pinned upstream file and its SHA-256 recorded. The gate re-checks the digest on every run. |
 | Quote-at-range result, baseline result | **Verified by script.** Pure string and offset comparison in `mechanical()`. |
-| Support label and rationale | **Judgment.** Labels were drafted with an AI assistant and are kept open to human review. They are not computed from the text. |
+| Support label and rationale | **Judgment.** Labels were drafted with an AI assistant and reviewed by me before signing. They are not computed from the text. |
 | accept / reject / review, fixture agreement, false-accept counts | **Script output over the judgments above.** Agreement shows the code matches the fixtures' declared expectations. |
 | Accuracy on new claims, reviewer agreement, live-model behavior | **Not measured.** |
 

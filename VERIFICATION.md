@@ -10,4 +10,4 @@
 - **Shared assumptions:** Example authors selected the cases and wrote the support labels. Fixture agreement checks the rule and supplies no independent estimate of evaluator accuracy.
 - **Remaining limits:** Unseen entailment, generalization and current live model behavior are unmeasured; privacy checks cover known patterns and paths.
 - **Automated checker:** Codex ran tests, audited pinned text and exercised the failure path.
-- **Handoff owner:** Student reviews the judgments, candidate tree and attestation before signing.
+- **Handoff owner:** The student reviewed the judgments, candidate tree and evidence and signed the attestation on 2026-12-20.

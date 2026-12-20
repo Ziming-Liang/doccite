@@ -13,7 +13,7 @@ Executed on 2026-12-19 with Python 3.12.16 on macOS. Candidate responses are aut
 
 The honest suite has **3 known-invalid answers**. The substring baseline accepted `H08` and `H09`, so its false-accept fraction is **2/3**. The two-gate rule accepted none, for **0/3**. The break suite has **4 known-invalid answers** (`B01`, `B02`, `B05`, `B06`). The corresponding results are **3/4** and **0/4**. The unknown paraphrase and the unwarranted refusal are outside the invalid-answer denominator. The honest and break outcomes agreed with both stored per-case expectations in **12/12** and **6/6** cases.
 
-The fixture records and checksum manifest make these decisions inspectable. Correctness on novel claims, agreement between reviewers, and the behavior of a live model remain unmeasured. The support ledger is a Codex-authored set of judgments for human review.
+The fixture records and checksum manifest make these decisions inspectable. Correctness on novel claims, agreement between reviewers, and the behavior of a live model remain unmeasured. The support ledger is a Codex-authored set of judgments, reviewed by the student before signing the attestation.
 
 ## Terminal transcript
 
