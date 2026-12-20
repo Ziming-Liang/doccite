@@ -1,6 +1,6 @@
 # DocCite · Auditing citation faithfulness in documentation Q&A
 
-**Demo:** [Pull request #1](https://github.com/Ziming-Liang/doccite/pull/1) · [Repository](https://github.com/Ziming-Liang/doccite) · [Runnable break](#try-it-in-one-minute)
+**Demo:** [Explainer video, 3:24, with an uncut live terminal run](https://drive.google.com/file/d/14YGpbyfiUpmepj_cmabbCKOkUPiHrzRh/view?usp=drive_link) · [Pull request #1](https://github.com/Ziming-Liang/doccite/pull/1) · [Repository](https://github.com/Ziming-Liang/doccite) · [Runnable break](#try-it-in-one-minute)
 
 ## The problem
 
