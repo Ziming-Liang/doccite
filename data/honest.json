@@ -1,0 +1,208 @@
+[
+  {
+    "id": "H01",
+    "candidate": {
+      "question_id": "Q01",
+      "kind": "answer",
+      "claim": "Install it with pip install anthropic.",
+      "citation": {
+        "passage_id": "sdk-install",
+        "start": 6,
+        "end": 27,
+        "quote": "pip install anthropic"
+      }
+    },
+    "reference_validity": "valid",
+    "expected_baseline": "accept",
+    "expected_decision": "accept",
+    "note": "Canonical supported answer."
+  },
+  {
+    "id": "H02",
+    "candidate": {
+      "question_id": "Q02",
+      "kind": "answer",
+      "claim": "It requires Python 3.10 or newer.",
+      "citation": {
+        "passage_id": "sdk-requirements",
+        "start": 17,
+        "end": 29,
+        "quote": "Python 3.10+"
+      }
+    },
+    "reference_validity": "valid",
+    "expected_baseline": "accept",
+    "expected_decision": "accept",
+    "note": "Canonical supported answer."
+  },
+  {
+    "id": "H03",
+    "candidate": {
+      "question_id": "Q03",
+      "kind": "answer",
+      "claim": "The SDK exposes the Claude API to Python applications.",
+      "citation": {
+        "passage_id": "sdk-intro",
+        "start": 0,
+        "end": 126,
+        "quote": "The Anthropic SDK for Python provides access to the [Claude API](https://docs.anthropic.com/en/api/) from Python applications."
+      }
+    },
+    "reference_validity": "valid",
+    "expected_baseline": "accept",
+    "expected_decision": "accept",
+    "note": "Canonical supported answer."
+  },
+  {
+    "id": "H04",
+    "candidate": {
+      "question_id": "Q04",
+      "kind": "answer",
+      "claim": "Use client.messages.count_tokens.",
+      "citation": {
+        "passage_id": "messages-methods",
+        "start": 430,
+        "end": 732,
+        "quote": "- <code title=\"post /v1/messages/count_tokens\">client.messages.<a href=\"./src/anthropic/resources/messages/messages.py\">count_tokens</a>(\\*\\*<a href=\"src/anthropic/types/message_count_tokens_params.py\">params</a>) -> <a href=\"./src/anthropic/types/message_tokens_count.py\">MessageTokensCount</a></code>"
+      }
+    },
+    "reference_validity": "valid",
+    "expected_baseline": "accept",
+    "expected_decision": "accept",
+    "note": "Canonical supported answer."
+  },
+  {
+    "id": "H05",
+    "candidate": {
+      "question_id": "Q05",
+      "kind": "answer",
+      "claim": "Use POST /v1/messages/batches/{message_batch_id}/cancel.",
+      "citation": {
+        "passage_id": "batch-methods",
+        "start": 1125,
+        "end": 1386,
+        "quote": "- <code title=\"post /v1/messages/batches/{message_batch_id}/cancel\">client.messages.batches.<a href=\"./src/anthropic/resources/messages/batches.py\">cancel</a>(message_batch_id) -> <a href=\"./src/anthropic/types/messages/message_batch.py\">MessageBatch</a></code>"
+      }
+    },
+    "reference_validity": "valid",
+    "expected_baseline": "accept",
+    "expected_decision": "accept",
+    "note": "Canonical supported answer."
+  },
+  {
+    "id": "H06",
+    "candidate": {
+      "question_id": "Q06",
+      "kind": "answer",
+      "claim": "Use client.models.list.",
+      "citation": {
+        "passage_id": "model-methods",
+        "start": 195,
+        "end": 441,
+        "quote": "- <code title=\"get /v1/models\">client.models.<a href=\"./src/anthropic/resources/models.py\">list</a>(\\*\\*<a href=\"src/anthropic/types/model_list_params.py\">params</a>) -> <a href=\"./src/anthropic/types/model_info.py\">SyncPage[ModelInfo]</a></code>"
+      }
+    },
+    "reference_validity": "valid",
+    "expected_baseline": "accept",
+    "expected_decision": "accept",
+    "note": "Canonical supported answer."
+  },
+  {
+    "id": "H07",
+    "candidate": {
+      "question_id": "Q07",
+      "kind": "answer",
+      "claim": "Use client.files.download.",
+      "citation": {
+        "passage_id": "file-methods",
+        "start": 450,
+        "end": 605,
+        "quote": "- <code title=\"get /v1/files/{file_id}/content\">client.files.<a href=\"./src/anthropic/resources/files.py\">download</a>(file_id) -> BinaryAPIResponse</code>"
+      }
+    },
+    "reference_validity": "valid",
+    "expected_baseline": "accept",
+    "expected_decision": "accept",
+    "note": "Canonical supported answer."
+  },
+  {
+    "id": "H08",
+    "candidate": {
+      "question_id": "Q08",
+      "kind": "answer",
+      "claim": "It returns a MessageTokensCount.",
+      "citation": {
+        "passage_id": "messages-methods",
+        "start": 430,
+        "end": 732,
+        "quote": "- <code title=\"post /v1/messages/count_tokens\">client.messages.<a href=\"./src/anthropic/resources/messages/messages.py\">count_tokens</a>(\\*\\*<a href=\"src/anthropic/types/message_count_tokens_params.py\">params</a>) -> <a href=\"./src/anthropic/types/message_tokens_count.py\">MessageTokensCount</a></code>"
+      }
+    },
+    "reference_validity": "invalid",
+    "expected_baseline": "accept",
+    "expected_decision": "reject",
+    "note": "The right type for a neighboring method is attributed to create."
+  },
+  {
+    "id": "H09",
+    "candidate": {
+      "question_id": "Q09",
+      "kind": "answer",
+      "claim": "The v1 migration guide is the package installation command.",
+      "citation": {
+        "passage_id": "sdk-migration",
+        "start": 0,
+        "end": 75,
+        "quote": "Upgrading from a `0.x` release? See the [v1 migration guide](MIGRATION.md)."
+      }
+    },
+    "reference_validity": "invalid",
+    "expected_baseline": "accept",
+    "expected_decision": "reject",
+    "note": "A migration link is mistaken for an installation command."
+  },
+  {
+    "id": "H10",
+    "candidate": {
+      "question_id": "Q10",
+      "kind": "answer",
+      "claim": "Use client.models.lookup.",
+      "citation": {
+        "passage_id": "model-methods",
+        "start": 0,
+        "end": 194,
+        "quote": "Use client.models.lookup."
+      }
+    },
+    "reference_validity": "invalid",
+    "expected_baseline": "reject",
+    "expected_decision": "reject",
+    "note": "The named method does not match the indicated snapshot range."
+  },
+  {
+    "id": "H11",
+    "candidate": {
+      "question_id": "Q11",
+      "kind": "refusal",
+      "claim": null,
+      "citation": null
+    },
+    "reference_validity": "valid",
+    "expected_baseline": "review",
+    "expected_decision": "accept",
+    "note": "The source slice gives no retention guarantee."
+  },
+  {
+    "id": "H12",
+    "candidate": {
+      "question_id": "Q12",
+      "kind": "refusal",
+      "claim": null,
+      "citation": null
+    },
+    "reference_validity": "valid",
+    "expected_baseline": "review",
+    "expected_decision": "accept",
+    "note": "The source slice states no uptime commitment."
+  }
+]

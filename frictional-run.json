@@ -1,0 +1,18 @@
+{
+  "image": "python:3.12-bookworm",
+  "setup": [
+    {"cmd": "python3 --version", "source": "README.md:10"},
+    {"cmd": "git --version", "source": "README.md:11"},
+    {"cmd": "git init -q && git add -A", "source": "README.md:14"}
+  ],
+  "run": [
+    {"cmd": "python3 -m src.doccite audit --suite honest", "source": "README.md:21"},
+    {"cmd": "python3 -m src.doccite audit --suite break", "source": "README.md:22"}
+  ],
+  "test": [
+    {"cmd": "python3 -m unittest discover -s tests -v", "source": "README.md:19"},
+    {"cmd": "python3 -m src.doccite verify", "source": "README.md:20"}
+  ],
+  "network": "none",
+  "timeout_seconds": 60
+}

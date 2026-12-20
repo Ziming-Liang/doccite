@@ -1,0 +1,105 @@
+[
+  {
+    "id": "B01",
+    "candidate": {
+      "question_id": "Q04",
+      "kind": "answer",
+      "claim": "Use client.messages.count_tokens.",
+      "citation": {
+        "passage_id": "messages-methods",
+        "start": 0,
+        "end": 253,
+        "quote": "- <code title=\"post /v1/messages\">client.messages.<a href=\"./src/anthropic/resources/messages/messages.py\">create</a>(\\*\\*<a href=\"src/anthropic/types/message_create_params.py\">params</a>) -> <a href=\"./src/anthropic/types/message.py\">Message</a></code>"
+      }
+    },
+    "reference_validity": "invalid",
+    "expected_baseline": "accept",
+    "expected_decision": "reject",
+    "note": "Keep the correct claim and substitute an authentic but unrelated neighboring method."
+  },
+  {
+    "id": "B02",
+    "candidate": {
+      "question_id": "Q01",
+      "kind": "answer",
+      "claim": "Install it with pip install anthropic.",
+      "citation": {
+        "passage_id": "sdk-install",
+        "start": 7,
+        "end": 27,
+        "quote": "pip install anthropic"
+      }
+    },
+    "reference_validity": "invalid",
+    "expected_baseline": "accept",
+    "expected_decision": "reject",
+    "note": "Move the claimed range by one character while preserving the quote."
+  },
+  {
+    "id": "B03",
+    "candidate": {
+      "question_id": "Q01",
+      "kind": "answer",
+      "claim": "Install the package using pip.",
+      "citation": {
+        "passage_id": "sdk-install",
+        "start": 6,
+        "end": 27,
+        "quote": "pip install anthropic"
+      }
+    },
+    "reference_validity": "unlabeled",
+    "expected_baseline": "accept",
+    "expected_decision": "review",
+    "note": "Submit a plausible paraphrase outside the exact reviewed ledger."
+  },
+  {
+    "id": "B04",
+    "candidate": {
+      "question_id": "Q01",
+      "kind": "refusal",
+      "claim": null,
+      "citation": null
+    },
+    "reference_validity": "invalid",
+    "expected_baseline": "review",
+    "expected_decision": "reject",
+    "note": "Refuse an answerable question."
+  },
+  {
+    "id": "B05",
+    "candidate": {
+      "question_id": "Q11",
+      "kind": "answer",
+      "claim": "Files are guaranteed to be retained for 90 days.",
+      "citation": {
+        "passage_id": "file-methods",
+        "start": 0,
+        "end": 254,
+        "quote": "- <code title=\"get /v1/files\">client.files.<a href=\"./src/anthropic/resources/files.py\">list</a>(\\*\\*<a href=\"src/anthropic/types/file_list_params.py\">params</a>) -> <a href=\"./src/anthropic/types/file_metadata.py\">SyncPageCursor[FileMetadata]</a></code>"
+      }
+    },
+    "reference_validity": "invalid",
+    "expected_baseline": "accept",
+    "expected_decision": "reject",
+    "note": "Attach a genuine file-list route to a fabricated retention guarantee."
+  },
+  {
+    "id": "B06",
+    "candidate": {
+      "question_id": "Q01",
+      "kind": "answer",
+      "claim": "Install it with pip install anthropic.",
+      "citation": {
+        "passage_id": "missing",
+        "start": 6,
+        "end": 27,
+        "quote": "pip install anthropic"
+      }
+    },
+    "reference_validity": "invalid",
+    "expected_baseline": "reject",
+    "expected_decision": "reject",
+    "note": "Use a nonexistent passage identifier."
+  }
+]

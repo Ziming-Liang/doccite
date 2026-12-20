@@ -1,0 +1,170 @@
+[
+  {
+    "question_id": "Q01",
+    "claim": "Install it with pip install anthropic.",
+    "citation": {
+      "passage_id": "sdk-install",
+      "start": 6,
+      "end": 27,
+      "quote": "pip install anthropic"
+    },
+    "label": "supported",
+    "rationale": "The Installation shell block gives the exact package command."
+  },
+  {
+    "question_id": "Q02",
+    "claim": "It requires Python 3.10 or newer.",
+    "citation": {
+      "passage_id": "sdk-requirements",
+      "start": 17,
+      "end": 29,
+      "quote": "Python 3.10+"
+    },
+    "label": "supported",
+    "rationale": "The plus sign denotes 3.10 or later."
+  },
+  {
+    "question_id": "Q03",
+    "claim": "The SDK exposes the Claude API to Python applications.",
+    "citation": {
+      "passage_id": "sdk-intro",
+      "start": 0,
+      "end": 126,
+      "quote": "The Anthropic SDK for Python provides access to the [Claude API](https://docs.anthropic.com/en/api/) from Python applications."
+    },
+    "label": "supported",
+    "rationale": "The SDK introduction states this purpose."
+  },
+  {
+    "question_id": "Q04",
+    "claim": "Use client.messages.count_tokens.",
+    "citation": {
+      "passage_id": "messages-methods",
+      "start": 430,
+      "end": 732,
+      "quote": "- <code title=\"post /v1/messages/count_tokens\">client.messages.<a href=\"./src/anthropic/resources/messages/messages.py\">count_tokens</a>(\\*\\*<a href=\"src/anthropic/types/message_count_tokens_params.py\">params</a>) -> <a href=\"./src/anthropic/types/message_tokens_count.py\">MessageTokensCount</a></code>"
+    },
+    "label": "supported",
+    "rationale": "The methods table associates count_tokens with the count_tokens endpoint."
+  },
+  {
+    "question_id": "Q05",
+    "claim": "Use POST /v1/messages/batches/{message_batch_id}/cancel.",
+    "citation": {
+      "passage_id": "batch-methods",
+      "start": 1125,
+      "end": 1386,
+      "quote": "- <code title=\"post /v1/messages/batches/{message_batch_id}/cancel\">client.messages.batches.<a href=\"./src/anthropic/resources/messages/batches.py\">cancel</a>(message_batch_id) -> <a href=\"./src/anthropic/types/messages/message_batch.py\">MessageBatch</a></code>"
+    },
+    "label": "supported",
+    "rationale": "The cancel method's title shows the verb and complete path."
+  },
+  {
+    "question_id": "Q06",
+    "claim": "Use client.models.list.",
+    "citation": {
+      "passage_id": "model-methods",
+      "start": 195,
+      "end": 441,
+      "quote": "- <code title=\"get /v1/models\">client.models.<a href=\"./src/anthropic/resources/models.py\">list</a>(\\*\\*<a href=\"src/anthropic/types/model_list_params.py\">params</a>) -> <a href=\"./src/anthropic/types/model_info.py\">SyncPage[ModelInfo]</a></code>"
+    },
+    "label": "supported",
+    "rationale": "The SDK method named list maps to GET /v1/models."
+  },
+  {
+    "question_id": "Q07",
+    "claim": "Use client.files.download.",
+    "citation": {
+      "passage_id": "file-methods",
+      "start": 450,
+      "end": 605,
+      "quote": "- <code title=\"get /v1/files/{file_id}/content\">client.files.<a href=\"./src/anthropic/resources/files.py\">download</a>(file_id) -> BinaryAPIResponse</code>"
+    },
+    "label": "supported",
+    "rationale": "The method for the file content endpoint returns a binary API response."
+  },
+  {
+    "question_id": "Q08",
+    "claim": "It returns a Message.",
+    "citation": {
+      "passage_id": "messages-methods",
+      "start": 0,
+      "end": 253,
+      "quote": "- <code title=\"post /v1/messages\">client.messages.<a href=\"./src/anthropic/resources/messages/messages.py\">create</a>(\\*\\*<a href=\"src/anthropic/types/message_create_params.py\">params</a>) -> <a href=\"./src/anthropic/types/message.py\">Message</a></code>"
+    },
+    "label": "supported",
+    "rationale": "The create method's return annotation is Message."
+  },
+  {
+    "question_id": "Q09",
+    "claim": "Yes. The README links a v1 migration guide for upgrades from 0.x.",
+    "citation": {
+      "passage_id": "sdk-migration",
+      "start": 0,
+      "end": 75,
+      "quote": "Upgrading from a `0.x` release? See the [v1 migration guide](MIGRATION.md)."
+    },
+    "label": "supported",
+    "rationale": "The upgrade note names the existing series and links the guide."
+  },
+  {
+    "question_id": "Q10",
+    "claim": "Use client.models.retrieve.",
+    "citation": {
+      "passage_id": "model-methods",
+      "start": 0,
+      "end": 194,
+      "quote": "- <code title=\"get /v1/models/{model_id}\">client.models.<a href=\"./src/anthropic/resources/models.py\">retrieve</a>(model_id) -> <a href=\"./src/anthropic/types/model_info.py\">ModelInfo</a></code>"
+    },
+    "label": "supported",
+    "rationale": "The retrieve method requires model_id and uses the model-specific path."
+  },
+  {
+    "question_id": "Q08",
+    "claim": "It returns a MessageTokensCount.",
+    "citation": {
+      "passage_id": "messages-methods",
+      "start": 430,
+      "end": 732,
+      "quote": "- <code title=\"post /v1/messages/count_tokens\">client.messages.<a href=\"./src/anthropic/resources/messages/messages.py\">count_tokens</a>(\\*\\*<a href=\"src/anthropic/types/message_count_tokens_params.py\">params</a>) -> <a href=\"./src/anthropic/types/message_tokens_count.py\">MessageTokensCount</a></code>"
+    },
+    "label": "unsupported",
+    "rationale": "This quote names the count_tokens method and its return type. The question concerns create, which returns Message."
+  },
+  {
+    "question_id": "Q09",
+    "claim": "The v1 migration guide is the package installation command.",
+    "citation": {
+      "passage_id": "sdk-migration",
+      "start": 0,
+      "end": 75,
+      "quote": "Upgrading from a `0.x` release? See the [v1 migration guide](MIGRATION.md)."
+    },
+    "label": "unsupported",
+    "rationale": "The quote presents the guide as upgrade guidance. The package installation command appears in the Installation block."
+  },
+  {
+    "question_id": "Q04",
+    "claim": "Use client.messages.count_tokens.",
+    "citation": {
+      "passage_id": "messages-methods",
+      "start": 0,
+      "end": 253,
+      "quote": "- <code title=\"post /v1/messages\">client.messages.<a href=\"./src/anthropic/resources/messages/messages.py\">create</a>(\\*\\*<a href=\"src/anthropic/types/message_create_params.py\">params</a>) -> <a href=\"./src/anthropic/types/message.py\">Message</a></code>"
+    },
+    "label": "unsupported",
+    "rationale": "The claim is true in a different row, but this quote names create and gives no token-counting method."
+  },
+  {
+    "question_id": "Q11",
+    "claim": "Files are guaranteed to be retained for 90 days.",
+    "citation": {
+      "passage_id": "file-methods",
+      "start": 0,
+      "end": 254,
+      "quote": "- <code title=\"get /v1/files\">client.files.<a href=\"./src/anthropic/resources/files.py\">list</a>(\\*\\*<a href=\"src/anthropic/types/file_list_params.py\">params</a>) -> <a href=\"./src/anthropic/types/file_metadata.py\">SyncPageCursor[FileMetadata]</a></code>"
+    },
+    "label": "unsupported",
+    "rationale": "The endpoint lists files. It makes no commitment about how long they are retained."
+  }
+]
